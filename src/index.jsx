@@ -1,10 +1,10 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-
-// to test application, will change later
-function App() {
-    return <h1>Hello, World!</h1>;
-}
+import App from './App'; // This imports your App.jsx file
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(<App />);
+root.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
