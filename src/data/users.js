@@ -1,4 +1,4 @@
-// user information mock data 
+// user information mock data (by Geeta)
 
 const users = [
     {
@@ -18,6 +18,6 @@ const users = [
         role: "admin"
 
     }
-]
+];
 
 export default users;
