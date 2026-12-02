@@ -1,70 +1,48 @@
-# Getting Started with Create React App
+# Problem Statement
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+During peak hours, car parks can suffer from congestion and illegal parking as they lack optimization and enforced tracking. An app that can track these systems and help users secure parking slots can be a solution to this problem.
 
-## Available Scripts
+# Target Users
 
-In the project directory, you can run:
+- The end users are drivers
+- Adminstrators can be service providers
 
-### `npm start`
+# User Needs
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- For end users, they need to know the availability of parking slots, so that they can book them in advance. 
+There should be real time navigation so that traffic congestion is reduced as drivers spend less time on the road.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Service providers need tools to manage their car parks and slots. 
+There can be tracking which tells them how many slots are booked, how many are available and whether there are any issues. 
+They can also get insights on congestion which can be used to adjust pricing.
 
-### `npm test`
+# Feature list and page/navigation description
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- End users (drivers)
+    - Filters to check for available car parks and slots
+    - QR code or a booking pass for convenient entry
+    - Live traffic with google maps to guide drivers to their booked slot
 
-### `npm run build`
+- Service Providers
+    - A live dashboard showing occupied and reserved slots
+    - Management to let admins assign cars to temporary slots or alert users there are issues/maintenance
+    - Adjusting pricing during peak hours to manage flow of drivers
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+# Component Tree for pages
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+# Mock data description and planned backend data entities
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- users.js contains mock data for users
+- carParks.js contains mock data for car parks
+- parkingSlots.js contains mock data for parking slots
+- bookings.js contains mock data for user bookings
 
-### `npm run eject`
+# Planned API endpoints for CA2, including method, path, purpose, and expected data
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+# Teamwork distribution and individual contribution evidence
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+# GitHub repository link (set your lecturer as collaborator)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+# GitHub insights on the distribution of the collaborators’ commit
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+# Short screenshots may be included to document the current frontend state
