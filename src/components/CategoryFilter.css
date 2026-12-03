@@ -1,0 +1,49 @@
+/* main category  */
+.category-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0 25px;
+    padding-bottom: 5px;
+    scrollbar-width: none;
+}
+
+.category-container::-webkit-scrollbar {
+    display: none;
+}
+
+/* Default category button */
+.category-btn {
+    padding: 11px 20px;
+
+    border: none;
+    border-radius: 25px;
+
+    background-color: white;
+    color: #555;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+/* Selected category */
+.category-btn.active {
+    background-color: #2373f4;
+    color: white;
+}
+
+/* Hover effect */
+.category-btn:hover {
+    background-color: #e5efff;
+}
+
+.category-btn.active:hover {
+    background-color: #155fd6;
+}
