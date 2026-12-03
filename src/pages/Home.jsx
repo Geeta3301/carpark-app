@@ -5,7 +5,7 @@ import SearchBar from "../components/SearchBar";
 import CategoryFilter from "../components/CategoryFilter";
 import carParks from "../data/carParks";
 import CarParkCard from "../components/CarParkCard";
-import "./Home.css";
+import "../components/Home.css";
 
 function Home() {
     // Store the current search text and selected category.

@@ -3,7 +3,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import notifications from "../data/notifications";
 import users from "../data/users";
-import "./Notifications.css";
+import "../components/Notifications.css";
 
 // Use the first mock user to represent the currently logged-in driver.
 const currentUser = users[0];
