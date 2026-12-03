@@ -41,8 +41,6 @@ They can also get insights on congestion which can be used to adjust pricing.
 
 # Teamwork distribution and individual contribution evidence
 
-# GitHub repository link (set your lecturer as collaborator)
-
 # GitHub insights on the distribution of the collaborators’ commit
 
 # Short screenshots may be included to document the current frontend state

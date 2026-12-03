@@ -3,6 +3,7 @@ import { useState } from "react";
 import Header from "../components/Header";
 import SearchBar from "../components/SearchBar";
 import CategoryFilter from "../components/CategoryFilter";
+import Footer from "../components/Footer";
 
 function Home() {
     // store user's search query in state
@@ -43,7 +44,7 @@ function Home() {
         <section> Parking Nearby</section>
 
         {/* Bottom Navigation */}
-        <nav>Bottom Navigation</nav>
+        <Footer />
 
         </div>
     );
