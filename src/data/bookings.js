@@ -22,6 +22,26 @@ const bookings = [
         date: "2026-12-05",
         status: "cancelled"
     },
-]
+    {
+        bookingId: 3,
+        userId: 1,
+        carParkId: 2,
+        slotId: 4,
+        startTime: "18:00",
+        endTime: "20:00",
+        date: "2026-12-06",
+        status: "confirmed"
+    },
+    {
+        bookingId: 4,
+        userId: 1,
+        carParkId: 3,
+        slotId: 7,
+        startTime: "12:00",
+        endTime: "13:30",
+        date: "2026-12-04",
+        status: "cancelled"
+    },
+];
 
 export default bookings;

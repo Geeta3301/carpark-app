@@ -1,8 +1,9 @@
 import "./CategoryFilter.css";
 
-function CategoryFilter({ activeFilter, setActiveFilter}) {
+function CategoryFilter({ activeFilter, setActiveFilter, options }) {
     // These options control which category is highlighted and selected.
-    const categories = [
+    // If the page does not pass its own options, use the original three.
+    const categories = options || [
         "Nearby",
         "Free",
         "Far"

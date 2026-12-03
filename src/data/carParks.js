@@ -12,6 +12,26 @@ const carParks = [
         openingTime: "07:00",
         closingTime: "23:00"
     },
+    {
+        carParkId: 2,
+        name: "Woodlands Civic Centre Car Park",
+        location: "900 South Woodlands Dr, Singapore 730900",
+        totalSlots: 80,
+        availableSlots: 35,
+        hourlyRate: 1.20,
+        openingTime: "07:00",
+        closingTime: "22:00"
+    },
+    {
+        carParkId: 3,
+        name: "Sembawang Shopping Centre Car Park",
+        location: "604 Sembawang Rd, Singapore 758459",
+        totalSlots: 60,
+        availableSlots: 12,
+        hourlyRate: 0,
+        openingTime: "06:00",
+        closingTime: "23:59"
+    },
 ];
 
 export default carParks;
