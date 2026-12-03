@@ -4,6 +4,7 @@ import Footer from "../components/Footer";
 import SearchBar from "../components/SearchBar";
 import CategoryFilter from "../components/CategoryFilter";
 import carParks from "../data/carParks";
+import CarParkCard from "../components/CarParkCard";
 
 function Home() {
     // Store the current search text and selected category.
@@ -70,25 +71,23 @@ function Home() {
                     activeFilter={selectedCategory}
                     setActiveFilter={handleCategorySelect}
                 />
+      
+                {/* car park card */}
+                <section className="carpark-selection">
+                    <h2>Car Parks</h2>
 
-                {/* Show matching car parks, or a message when there are no results. */}
-                <section>
-                    <h2>Parking Nearby</h2>
-                    {filteredCarParks.length > 0 ? (
-                        filteredCarParks.map((carPark) => (
-                            <article key={carPark.carParkId}>
-                                <h3>{carPark.name}</h3>
-                                <p>{carPark.location}</p>
-                                <p>
-                                    Available: {carPark.availableSlots} / {carPark.totalSlots}
-                                </p>
-                                <p>${carPark.hourlyRate.toFixed(2)} / hr</p>
-                            </article>
-                        ))
-                    ) : (
-                        <p>No car parks match your search or selected category.</p>
-                    )}
+                    <div className="carpark-list">
+                        {carParks.map((carPark) => (
+                            <CarParkCard
+                                key={carPark.carParkId}
+                                carPark={carPark}
+                            />
+                        ))}
+                    </div>
                 </section>
+
+
+                
             </main>
 
             {/* Shared links to the app's main pages. */}
