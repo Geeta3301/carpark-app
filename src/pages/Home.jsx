@@ -1,7 +1,17 @@
-
+import { useState } from "react";
 import Header from "../components/Header";
+import SearchBar from "../components/SearchBar";
 
 function Home() {
+    // store user's search query in state
+    const [search, setSearch] = useState("");
+
+    // Handle filter button click
+    function handleFilterClick() {
+        // handle filter button click
+        console.log("Filter button clicked");
+    }
+
     return (
         <div className="home-container">
 
@@ -14,7 +24,11 @@ function Home() {
         </section>
 
         {/* Search Bar */}
-        <section>Search Bar</section>
+        <SearchBar 
+            search={search} 
+            setSearch={setSearch} 
+            onFilterClick={handleFilterClick} 
+        />
 
         {/* Category Filters */}
         <section> Category Filters</section>

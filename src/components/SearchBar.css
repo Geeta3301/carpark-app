@@ -1,0 +1,59 @@
+/* Main search container */
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 20px 0;
+}
+
+/* Search input  */
+.search-input {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    background-color: white;
+    border-radius: 30px;
+    padding: 13px 19px;
+    gap: 10px;
+}
+
+/* Search icon */
+.search-icon {
+    color: #888;
+    flex-shrink: 0;
+}
+
+/* Input field */
+.search-input input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: #333;
+    background: transparent;
+}
+
+.search-input input::placeholder {
+    color: #999;
+}
+
+/* Filter button */
+.filter-button {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #2373f4;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.filter-button:hover {
+    background-color: #155fd6;
+}
