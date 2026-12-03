@@ -10,7 +10,7 @@ function Footer() {
 
                 {/* Each icon links to its matching page route. */}
                 {/* Home page */}
-                <a href="/" className="footer-item" aria-label="Home">
+                <a href="/home" className="footer-item" aria-label="Home">
                     <Home size={22} aria-hidden="true" />
                 </a>
 
