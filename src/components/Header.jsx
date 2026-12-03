@@ -12,6 +12,16 @@ function Header() {
                 <UserRound size={24} />
                 <p>User</p>
             </div>
+
+            {/*Page Navigation Links */}
+            <nav className="nav-menu">
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/explore">Explore</a></li>
+                    <li><a href="/bookings">Bookings</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                </ul>
+            </nav>
             
             {/* Location */}
             <div className="location">

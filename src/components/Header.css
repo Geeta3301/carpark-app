@@ -1,23 +1,46 @@
 
 /*header container*/
 .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem;
-    background-color: #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: #f0f0f0;
 }
 
 /*Profile Icon*/
 .profile {
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #e5eaf0;
-    border-radius: 50%;
-    color: #333;
+  width: 50px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e5eaf0;
+  border-radius: 50%;
+  color: #333;
+}
+
+/* navigation menu */
+.nav-menu ul{
+  display: flex;
+  flex-direction: row;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 20px;
+  color: #333;
+  font-size: 18px;
+}
+
+/* Link styling */
+.nav-menu a {
+  text-decoration: none; /* Removes the underline from links */
+  color: #333;
+}
+
+/* changes color when hovered */
+.nav-menu a:hover {
+  color: #007bff;
 }
 
 /* Location section */
@@ -29,7 +52,7 @@
 }
 
 .location span {
-  font-size: 12px;
+  font-size: 16px;
   color: #777;
 }
 
@@ -41,6 +64,6 @@
 
 .location-name h4 {
   margin: 0;
-  font-size: 13px;
+  font-size: 18px;
   font-weight: 500;
 }
