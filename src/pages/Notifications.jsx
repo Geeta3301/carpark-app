@@ -16,7 +16,7 @@ function Notifications() {
 
     return (
         <div className="notifications-page">
-            <Header pageTitle="Notifications" />
+            <Header pageTitle="Notification" />
 
             <main className="notifications-content">
                 <div className="notifications-heading">

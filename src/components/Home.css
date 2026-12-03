@@ -1,0 +1,30 @@
+.home-container main {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 24px 24px;
+}
+
+.home-container main > section:first-child {
+    text-align: center;
+}
+
+.home-container main > section:first-child h1 {
+    margin-top: 24px;
+}
+
+.home-container .search-bar,
+.home-container .category-container {
+    max-width: 640px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.home-container .category-container {
+    justify-content: center;
+}
+
+.home-container .carpark-selection > h2 {
+    text-align: center;
+}

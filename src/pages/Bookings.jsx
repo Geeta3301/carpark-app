@@ -72,6 +72,8 @@ function Bookings() {
                     onAddBooking={handleAddBooking}
                     existingBookings={bookingList}
                     currentUserId={currentUser.userId}
+                    carParks={carParks}
+                    parkingSlots={parkingSlots}
                 />
 
                 {/* Reuse the filter buttons to filter bookings by status. */}

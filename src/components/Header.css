@@ -47,6 +47,15 @@
     background-color: #f0f0f0;
 }
 
+.header--title-only {
+    justify-content: center;
+}
+
+.header-title {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
 /*Profile Icon*/
 .profile {
     width: 40px;

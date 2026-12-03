@@ -1,7 +1,11 @@
 import  {MapPin, Clock, ArrowRight} from "lucide-react";
 import "./CarParkCard.css"
 
-function CarParkCard({ carPark }) {
+function CarParkCard({
+    carPark,
+    onViewDetails,
+    detailsLabel = "View Details"
+}) {
     return (
         <div className="carpark-card">
             <img
@@ -37,8 +41,12 @@ function CarParkCard({ carPark }) {
                     </span>
                 </div>
 
-                <button className="view-carpark-btn">
-                    View Details
+                <button
+                    type="button"
+                    className="view-carpark-btn"
+                    onClick={onViewDetails ? () => onViewDetails(carPark) : undefined}
+                >
+                    {detailsLabel}
                     <ArrowRight size={16} />
                 </button>
             </div>

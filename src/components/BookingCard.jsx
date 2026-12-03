@@ -2,7 +2,13 @@ import { Clock, MapPin } from "lucide-react";
 import "./BookingCard.css";
 
 // Shows one booking. The parent passes in the booking details and the cancel function.
-function BookingCard({ booking, carParkName, slotNumber, onCancel }) {
+function BookingCard({
+    booking,
+    carParkName,
+    slotNumber,
+    onCancel,
+    cancelLabel = "Cancel Booking"
+}) {
     return (
         <article className="booking-card">
             <div className="booking-card-top">
@@ -26,7 +32,7 @@ function BookingCard({ booking, carParkName, slotNumber, onCancel }) {
                     className="cancel-btn"
                     onClick={() => onCancel(booking.bookingId)}
                 >
-                    Cancel Booking
+                    {cancelLabel}
                 </button>
             )}
         </article>

@@ -1,10 +1,16 @@
 import { useState } from "react";
-import carParks from "../data/carParks";
-import parkingSlots from "../data/parkingSlots";
 import "./BookingForm.css";
 
 // Form for creating a new booking. The parent page decides what to do with the booking.
-function BookingForm({ onAddBooking, existingBookings, currentUserId }) {
+function BookingForm({
+    onAddBooking,
+    existingBookings,
+    currentUserId,
+    carParks,
+    parkingSlots,
+    title = "Book a Parking Slot",
+    submitLabel = "Confirm Booking"
+}) {
     // Store what the user has typed or selected in the form.
     const [carParkId, setCarParkId] = useState("");
     const [slotId, setSlotId] = useState("");
@@ -122,7 +128,7 @@ function BookingForm({ onAddBooking, existingBookings, currentUserId }) {
 
     return (
         <form className="booking-form" onSubmit={handleSubmit} noValidate>
-            <h2>Book a Parking Slot</h2>
+            <h2>{title}</h2>
 
             {/* Success feedback after a booking is made. */}
             {successMessage !== "" && (
@@ -195,7 +201,7 @@ function BookingForm({ onAddBooking, existingBookings, currentUserId }) {
                 </div>
             </div>
 
-            <button type="submit" className="book-btn">Confirm Booking</button>
+            <button type="submit" className="book-btn">{submitLabel}</button>
         </form>
     );
 }

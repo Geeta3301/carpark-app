@@ -5,6 +5,7 @@ import SearchBar from "../components/SearchBar";
 import CategoryFilter from "../components/CategoryFilter";
 import carParks from "../data/carParks";
 import CarParkCard from "../components/CarParkCard";
+import "./Home.css";
 
 function Home() {
     // Store the current search text and selected category.
@@ -40,24 +41,15 @@ function Home() {
         return matchesSearch && matchesCategory;
     });
 
-    // Sum available slots only for the car parks that remain after filtering.
-    const totalAvailableSlots = filteredCarParks.reduce(
-        (total, carPark) => total + carPark.availableSlots,
-        0
-    );
-
     return (
         <div className="home-container">
             {/* Shared profile, location, and notification header. */}
             <Header />
 
             <main>
-                {/* Greeting and availability summary for the current results. */}
+                {/* Greeting */}
                 <section>
                     <h1>Hi there,   let's find a spot for you</h1>
-                    <p>
-                        Total Available Spots: <strong>{totalAvailableSlots}</strong>
-                    </p>
                 </section>
 
                 {/* SearchBar sends input and filter-button events back to this page. */}
@@ -77,7 +69,7 @@ function Home() {
                     <h2>Car Parks</h2>
 
                     <div className="carpark-list">
-                        {carParks.map((carPark) => (
+                        {filteredCarParks.map((carPark) => (
                             <CarParkCard
                                 key={carPark.carParkId}
                                 carPark={carPark}
