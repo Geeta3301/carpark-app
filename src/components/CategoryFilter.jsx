@@ -1,14 +1,14 @@
 import "./CategoryFilter.css";
 
 function CategoryFilter({ activeFilter, setActiveFilter}) {
+    // These options control which category is highlighted and selected.
     const categories = [
         "Nearby",
         "Free",
         "Far"
     ];
     
-    {/* activeFilter stores current selected category */}
-    {/* setActiveFilter changes the selected category */}
+    // Highlight the active category and notify Home when another is selected.
     return (
         <div className="category-container">
             {categories.map((category) => (

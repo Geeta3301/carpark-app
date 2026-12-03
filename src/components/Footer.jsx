@@ -8,22 +8,23 @@ function Footer() {
             {/* Footer Navigation Icons */}
             <nav className="footer-nav" aria-label="Main navigation">
 
-                {/* Home Icon */}
+                {/* Each icon links to its matching page route. */}
+                {/* Home page */}
                 <a href="/" className="footer-item" aria-label="Home">
                     <Home size={22} aria-hidden="true" />
                 </a>
 
-                {/* Map Icon */}
+                {/* Explore page */}
                 <a href="/explore" className="footer-item" aria-label="Explore">
                     <Map size={22} aria-hidden="true" />
                 </a>
 
-                {/* Booking Icon */}
+                {/* Bookings page */}
                 <a href="/bookings" className="footer-item" aria-label="Bookings">
                     <CalendarCheck size={22} aria-hidden="true" />
                 </a>
 
-                {/* Contacts Icon */}
+                {/* Contact page */}
                 <a href="/contact" className="footer-item" aria-label="Contact">
                     <ContactRound size={22} aria-hidden="true" />
                 </a>

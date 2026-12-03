@@ -1,4 +1,5 @@
 // user information mock data (by Geeta)
+// These example records represent both driver and administrator accounts.
 
 const users = [
     {

@@ -4,9 +4,11 @@ import Explore from "./pages/Explore";
 import Bookings from "./pages/Bookings";
 import Contact from "./pages/Contact";
 
+// Connect each browser URL to the page component shown for that route.
 function App() {
     return (
         <BrowserRouter>
+            {/* Routes selects the page that matches the current URL. */}
             <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/explore" element={<Explore />} />

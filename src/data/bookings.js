@@ -1,4 +1,5 @@
 // parking slot bookings information mock data (by Geeta)
+// Each booking connects a user, car park, and slot using their IDs.
 
 const bookings = [
     {

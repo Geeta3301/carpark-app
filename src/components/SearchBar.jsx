@@ -5,8 +5,7 @@ import "./SearchBar.css";
 function SearchBar({search, setSearch, onFilterClick}) {
     return (
         <div className="search-bar">
-            {/* Search Input */}
-            {/* search stores the current search query and setSearch updates it*/}
+            {/* The controlled input displays and updates the search query. */}
             <div className="search-input">
                 <Search size={20} className="search-icon"/>
                 <input
@@ -17,8 +16,7 @@ function SearchBar({search, setSearch, onFilterClick}) {
                 />
             </div>
 
-            {/* Filter Button */}
-            {/*  onFilterClick handles clicking the filter button */}
+            {/* Let the parent page decide what happens when filters are requested. */}
             <button className="filter-button" onClick={onFilterClick}>
                 <SlidersHorizontalIcon size={20} />
             </button>

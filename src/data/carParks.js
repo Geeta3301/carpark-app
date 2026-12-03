@@ -1,4 +1,5 @@
 // car park information mock data (by Geeta)
+// The Home page uses these records to display rates and available-slot counts.
 
 const carParks = [
     {

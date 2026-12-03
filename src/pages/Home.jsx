@@ -6,21 +6,26 @@ import CategoryFilter from "../components/CategoryFilter";
 import carParks from "../data/carParks";
 
 function Home() {
+    // Store the current search text and selected category.
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedCategory, setSelectedCategory] = useState("Nearby");
 
+    // Update the search text when the SearchBar input changes.
     function handleSearchChange(value) {
         setSearchQuery(value);
     }
 
+    // Update the active category when a category button is selected.
     function handleCategorySelect(category) {
         setSelectedCategory(category);
     }
 
+    // The filter button currently reports which category is selected.
     function handleFilterClick() {
         alert(`Filter applied for: ${selectedCategory}`);
     }
 
+    // Search both the car park name and address, then apply the selected category.
     const normalizedSearch = searchQuery.trim().toLowerCase();
     const filteredCarParks = carParks.filter((carPark) => {
         const matchesSearch = `${carPark.name} ${carPark.location}`
@@ -34,6 +39,7 @@ function Home() {
         return matchesSearch && matchesCategory;
     });
 
+    // Sum available slots only for the car parks that remain after filtering.
     const totalAvailableSlots = filteredCarParks.reduce(
         (total, carPark) => total + carPark.availableSlots,
         0
@@ -41,16 +47,19 @@ function Home() {
 
     return (
         <div className="home-container">
+            {/* Shared profile, location, and notification header. */}
             <Header />
 
             <main>
+                {/* Greeting and availability summary for the current results. */}
                 <section>
-                    <h1>Hi there, let&apos;s find a spot for you</h1>
+                    <h1>Hi there,   let's find a spot for you</h1>
                     <p>
                         Total Available Spots: <strong>{totalAvailableSlots}</strong>
                     </p>
                 </section>
 
+                {/* SearchBar sends input and filter-button events back to this page. */}
                 <SearchBar
                     search={searchQuery}
                     setSearch={handleSearchChange}
@@ -62,6 +71,7 @@ function Home() {
                     setActiveFilter={handleCategorySelect}
                 />
 
+                {/* Show matching car parks, or a message when there are no results. */}
                 <section>
                     <h2>Parking Nearby</h2>
                     {filteredCarParks.length > 0 ? (
@@ -81,6 +91,7 @@ function Home() {
                 </section>
             </main>
 
+            {/* Shared links to the app's main pages. */}
             <Footer />
         </div>
     );

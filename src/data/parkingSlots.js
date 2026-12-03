@@ -1,4 +1,5 @@
 // car parking slot information mock data (by Geeta)
+// Each slot belongs to a car park and records its occupancy and type.
 
 const parkingSlots = [
     {
