@@ -1,9 +1,11 @@
+/*footer container*/
 .footer {
     width: 100%;
     background-color: #fff;
     border-top: 1px solid #e5eaf0;
 }
 
+/*Footer navigation*/
 .footer-nav {
     display: flex;
     justify-content: space-around;
@@ -11,6 +13,7 @@
     padding: 0.65rem 0.5rem;
 }
 
+/*Footer navigation icons*/
 .footer-item {
     display: flex;
     flex-direction: column;
@@ -19,8 +22,10 @@
     min-width: 56px;
     color: #777;
     font-size: 0.75rem;
+    text-decoration: none;
 }
 
+/*Active footer icon*/
 .footer-item.active {
     color: #2563eb;
 }

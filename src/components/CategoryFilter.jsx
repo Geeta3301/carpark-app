@@ -10,7 +10,7 @@ function CategoryFilter({ activeFilter, setActiveFilter}) {
     {/* activeFilter stores current selected category */}
     {/* setActiveFilter changes the selected category */}
     return (
-        <div className="category-filter">
+        <div className="category-container">
             {categories.map((category) => (
                 <button
                     key={category}

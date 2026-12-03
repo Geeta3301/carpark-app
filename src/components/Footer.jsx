@@ -9,24 +9,24 @@ function Footer() {
             <nav className="footer-nav" aria-label="Main navigation">
 
                 {/* Home Icon */}
-                <div className="footer-item active" role="img" aria-label="Home">
+                <a href="/" className="footer-item" aria-label="Home">
                     <Home size={22} aria-hidden="true" />
-                </div>
+                </a>
 
                 {/* Map Icon */}
-                <div className="footer-item" role="img" aria-label="Map">
+                <a href="/explore" className="footer-item" aria-label="Explore">
                     <Map size={22} aria-hidden="true" />
-                </div>
+                </a>
 
                 {/* Booking Icon */}
-                <div className="footer-item" role="img" aria-label="Booking">
+                <a href="/bookings" className="footer-item" aria-label="Bookings">
                     <CalendarCheck size={22} aria-hidden="true" />
-                </div>
+                </a>
 
                 {/* Contacts Icon */}
-                <div className="footer-item" role="img" aria-label="Contacts">
+                <a href="/contact" className="footer-item" aria-label="Contact">
                     <ContactRound size={22} aria-hidden="true" />
-                </div>
+                </a>
             </nav>
         </footer>
     );
