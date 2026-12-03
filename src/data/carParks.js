@@ -9,8 +9,8 @@ const carParks = [
         totalSlots: 100,
         availableSlots: 20,
         hourlyRate: 1.50,
-        openingTime: "07:00",
-        closingTime: "23:00"
+        distance: "1.8km",
+        image: "https://thegeestravel.com/wp-content/uploads/2021/05/Admiralty-Park-Carpark-West-Entrance-768x502.jpg"
     },
     {
         carParkId: 2,
@@ -19,8 +19,9 @@ const carParks = [
         totalSlots: 80,
         availableSlots: 35,
         hourlyRate: 1.20,
-        openingTime: "07:00",
-        closingTime: "22:00"
+        distance: "2.0km",
+        image: "https://www.woodlandsciviccentre.com/wp-content/uploads/2018/06/woodlands-civic-centre-singapore.jpg"
+
     },
     {
         carParkId: 3,
@@ -29,8 +30,9 @@ const carParks = [
         totalSlots: 60,
         availableSlots: 12,
         hourlyRate: 0,
-        openingTime: "06:00",
-        closingTime: "23:59"
+        distance: "3.5km",
+        image: "https://www.streetdirectory.com/stock_images/travel/simg_show/11048348074434/136348/"
+
     },
 ];
 
