@@ -1,10 +1,7 @@
 import  {MapPin, Clock, ArrowRight} from "lucide-react";
 import "./CarParkCard.css"
 
-function CarParkCard({
-    carPark,
-    onViewDetails,
-    detailsLabel = "View Details"
+function CarParkCard({carPark, onViewDetails, detailsLabel = "View Details"
 }) {
     return (
         <div className="carpark-card">

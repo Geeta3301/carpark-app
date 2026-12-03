@@ -9,7 +9,7 @@ import carParks from "../data/carParks";
 import parkingSlots from "../data/parkingSlots";
 import users from "../data/users";
 
-// Pretend the first user in the mock data is the person logged in (login comes in CA2).
+// Pretend the first user in the mock data is the person logged in.
 const currentUser = users[0];
 
 function Bookings() {

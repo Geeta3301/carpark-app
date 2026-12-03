@@ -2,14 +2,7 @@ import { useState } from "react";
 import "./BookingForm.css";
 
 // Form for creating a new booking. The parent page decides what to do with the booking.
-function BookingForm({
-    onAddBooking,
-    existingBookings,
-    currentUserId,
-    carParks,
-    parkingSlots,
-    title = "Book a Parking Slot",
-    submitLabel = "Confirm Booking"
+function BookingForm({onAddBooking, existingBookings, currentUserId, carParks, parkingSlots, title = "Book a Parking Slot", submitLabel = "Confirm Booking"
 }) {
     // Store what the user has typed or selected in the form.
     const [carParkId, setCarParkId] = useState("");
