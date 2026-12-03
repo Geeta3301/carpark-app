@@ -1,5 +1,5 @@
 
-import { UserRound, MapPin, ChevronDown } from "lucide-react";
+import { UserRound, MapPin, ChevronDown, Bell } from "lucide-react";
 import "./Header.css";
 
 function Header() {
@@ -24,6 +24,10 @@ function Header() {
                     <h4>Current Location</h4>
                     <ChevronDown size={16} />
                 </div>
+            </div>
+
+            <div className="notification">
+                <Bell size={24} />
             </div>
 
         </header>

@@ -38,7 +38,6 @@ function Home() {
 
         {/* Bottom Navigation */}
         <nav>Bottom Navigation</nav>
-
         </div>
     );
 }
