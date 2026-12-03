@@ -10,6 +10,7 @@ function Header() {
             {/*UserRound displays a profile icon*/}
             <div className="profile">
                 <UserRound size={24} />
+                <p>User</p>
             </div>
             
             {/* Location */}

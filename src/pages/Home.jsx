@@ -1,15 +1,18 @@
 import { useState } from "react";
+
 import Header from "../components/Header";
 import SearchBar from "../components/SearchBar";
+import CategoryFilter from "../components/CategoryFilter";
 
 function Home() {
     // store user's search query in state
     const [search, setSearch] = useState("");
 
     // Handle filter button click
+    const [activeFilter, setActiveFilter] = useState("Nearby");
+
     function handleFilterClick() {
-        // handle filter button click
-        console.log("Filter button clicked");
+        alert("Filter button clicked!");
     }
 
     return (
@@ -31,7 +34,10 @@ function Home() {
         />
 
         {/* Category Filters */}
-        <section> Category Filters</section>
+        <CategoryFilter
+            activeFilter={activeFilter}
+            setActiveFilter={setActiveFilter}
+        />
 
         {/* Parking*/}
         <section> Parking Nearby</section>
