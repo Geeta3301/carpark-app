@@ -1,5 +1,14 @@
+/*Reserve space so page content is not hidden behind the fixed footer*/
+body {
+    padding-bottom: 4.5rem;
+}
+
 /*footer container*/
 .footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
     width: 100%;
     background-color: #fff;
     border-top: 1px solid #e5eaf0;
@@ -23,9 +32,4 @@
     color: #777;
     font-size: 0.75rem;
     text-decoration: none;
-}
-
-/*Active footer icon*/
-.footer-item.active {
-    color: #2563eb;
 }
