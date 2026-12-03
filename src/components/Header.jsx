@@ -1,15 +1,29 @@
-
+import React, { useState } from "react";
 import { UserRound, MapPin, Bell } from "lucide-react";
 import "./Header.css";
 
 function Header() {
+    const [isDropDown, setIsDropDown] = useState(false);
+
     return (
         <header className="header">
 
-            {/* Static Profile Icon */}
-            {/*UserRound displays a profile icon*/}
-            <div className="profile">
-                <UserRound size={24} />
+            {/* Profile Menu Wrapper */}
+            <div className="profile-wrapper">
+                <div className= "profile" onClick={() => setIsDropDown(!isDropDown)}>
+                    <UserRound size={24} />  
+                </div>
+
+            {/* Dropdown Menu */}
+                {isDropDown && (
+                <div className="dropdown-menu">
+                    <a href="/user">User</a>
+                    <a href="/admin">Admin</a>
+                    <button onClick={() => console.log("Logging out...")}>
+                        Log Out
+                    </button>
+                </div>
+                )}
             </div>
 
             {/* Location */}
