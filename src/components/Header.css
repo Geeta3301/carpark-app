@@ -1,50 +1,43 @@
 
 /*header container*/
 .header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem;
-  background-color: #f0f0f0;
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: #f0f0f0;
 }
 
 /*Profile Icon*/
 .profile {
-  width: 50px;
-  height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #e5eaf0;
-  border-radius: 50%;
-  color: #333;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e5eaf0;
+    border-radius: 50%;
+    color: #333;
 }
 
-/* navigation menu */
-.nav-menu ul{
-  display: flex;
-  flex-direction: row;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  gap: 20px;
-  color: #333;
-  font-size: 18px;
-}
-
-/* Link styling */
-.nav-menu a {
-  text-decoration: none; /* Removes the underline from links */
-  color: #333;
-}
-
-/* changes color when hovered */
-.nav-menu a:hover {
-  color: #007bff;
+/*notification icon*/
+.notification {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1363c5;
+    border-radius: 50%;
+    color: #333;
 }
 
 /* Location section */
 .location {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -52,7 +45,7 @@
 }
 
 .location span {
-  font-size: 16px;
+  font-size: 12px;
   color: #777;
 }
 
@@ -64,6 +57,6 @@
 
 .location-name h4 {
   margin: 0;
-  font-size: 18px;
+  font-size: 13px;
   font-weight: 500;
 }
