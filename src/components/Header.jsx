@@ -37,9 +37,9 @@ function Header() {
             </div>
 
             {/*Notification Icon*/}
-            <div className="notification">
-                <span><Bell size={24} /></span>
-            </div>
+            <a href="/notifications" className="notification">
+                <Bell size={24} />
+            </a>
 
         </header>
     );

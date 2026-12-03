@@ -69,6 +69,7 @@
     background-color: #e5eaf0;
     border-radius: 50%;
     color: #333;
+    text-decoration: none;
 }
 
 /* Location section */
@@ -97,4 +98,17 @@
   margin: 0;
   font-size: 13px;
   font-weight: 500;
+}
+
+/* Give header controls feedback while they are being pressed. */
+.profile,
+.notification,
+.dropdown-menu button {
+  transition: opacity 0.12s ease;
+}
+
+.profile:active,
+.notification:active,
+.dropdown-menu button:active {
+  opacity: 0.65;
 }
