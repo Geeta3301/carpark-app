@@ -3,11 +3,11 @@ import React, { useMemo, useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import CarParkCard from "../components/CarParkCard";
-import carParks from "../data/carParks";
+import initialCarParks from "../data/carParks";
 
 import "../components/explore.css";
 
-function Explore({onAddBooking, role, setRole}) {
+function Explore({onAddBooking, carParks = initialCarParks}) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedArea, setSelectedArea] = useState("All Locations");
   const [availableOnly, setAvailableOnly] = useState(false);
@@ -52,7 +52,7 @@ function Explore({onAddBooking, role, setRole}) {
     }
 
     return results;
-  }, [searchTerm, selectedArea, availableOnly, sortBy]);
+  }, [carParks, searchTerm, selectedArea, availableOnly, sortBy]);
 
   const handleViewDetails = (carPark) => {
     alert(`Viewing details for ${carPark.name}`);

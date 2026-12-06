@@ -5,12 +5,14 @@ import Explore from "./pages/Explore";
 import Bookings from "./pages/Bookings";
 import Contact from "./pages/Contact";
 import Notifications from "./pages/Notifications";
+import initialCarParks from "./data/carParks";
 
 // Connect each browser URL to the page component shown for that route.
 function App() {
   // 1. Core global state for bookings array
   const [bookings, setBookings] = useState([]);
   const [role, setRole] = useState();
+  const [carParks, setCarParks] = useState(initialCarParks);
 
   // 2. Booking handler logic matching your schema
   const handleAddBooking = (carPark) => {
@@ -44,8 +46,8 @@ function App() {
         <BrowserRouter>
             {/* Routes selects the page that matches the current URL. */}
             <Routes>
-                <Route path="/" element={<Home role={role} setRole={setRole} onAddBooking={handleAddBooking} />} />
-                <Route path="/explore" element={<Explore role={role} setRole={setRole} onAddBooking={handleAddBooking} />} />
+                <Route path="/" element={<Home role={role} setRole={setRole} onAddBooking={handleAddBooking} carParks={carParks} setCarParks={setCarParks} />} />
+                <Route path="/explore" element={<Explore role={role} setRole={setRole} onAddBooking={handleAddBooking} carParks={carParks} />} />
                 <Route path="/bookings" element={<Bookings role={role} setRole={setRole} bookings={bookings} />} />
                 <Route path="/contact" element={<Contact role={role} setRole={setRole} />} />
                 <Route path="/notifications" element={<Notifications role={role} setRole={setRole} />} />
