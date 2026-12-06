@@ -35,7 +35,6 @@ function App() {
     return updatedBookings;
   });
 
-
     setBookings((prev) => [newBooking, ...prev]);
     alert(`Booking confirmed for ${carPark.name}! Slot #${newBooking.slotId} is reserved.`);
   };
@@ -44,7 +43,7 @@ function App() {
         <BrowserRouter>
             {/* Routes selects the page that matches the current URL. */}
             <Routes>
-                <Route path="/" element={<Home />} />
+                <Route path="/" element={<Home onAddBooking={handleAddBooking} />} />
                 <Route path="/explore" element={<Explore onAddBooking={handleAddBooking}/>} />
                 <Route path="/bookings" element={<Bookings bookings={bookings} />} />
                 <Route path="/contact" element={<Contact />} />

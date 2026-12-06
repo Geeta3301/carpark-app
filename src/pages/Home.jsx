@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 
 import Header from "../components/Header";
@@ -9,7 +8,7 @@ import carParks from "../data/carParks";
 
 import "../components/Home.css";
 
-function HomePage() {
+function HomePage({onAddBooking}) {
   const [filteredCarParks, setFilteredCarParks] = useState(carParks);
 
   const handleSearch = (filters) => {
@@ -88,6 +87,7 @@ function HomePage() {
                   key={carPark.id}
                   carPark={carPark}
                   onViewDetails={handleViewDetails}
+                  onBook={onAddBooking}
                 />
               ))
             ) : (
