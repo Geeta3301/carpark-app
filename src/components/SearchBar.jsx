@@ -55,19 +55,14 @@ function SearchBar({ onSearch }) {
 
       <div className="search-field">
         <span>◷</span>
-        <select
-          value={time}
-          onChange={(e) => setTime(e.target.value)}
-        >
-          <option value="">Select Time</option>
-          <option value="08:00">8:00 AM</option>
-          <option value="10:00">10:00 AM</option>
-          <option value="12:00">12:00 PM</option>
-          <option value="14:00">2:00 PM</option>
-          <option value="16:00">4:00 PM</option>
-          <option value="18:00">6:00 PM</option>
-        </select>
+          <input
+            type="time"
+            value={time}
+            onChange={(e) => setTime(e.target.value)}
+            className="time-picker-input"
+          />
       </div>
+
 
       <button type="submit" className="search-button">
         <span></span> Search

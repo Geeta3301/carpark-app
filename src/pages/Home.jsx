@@ -82,7 +82,7 @@ function HomePage({onAddBooking}) {
           <div className="carpark-grid">
 
             {filteredCarParks.length > 0 ? (
-              filteredCarParks.map((carPark) => (
+              filteredCarParks.slice(0, 4).map((carPark) => (
                 <CarParkCard
                   key={carPark.id}
                   carPark={carPark}

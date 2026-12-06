@@ -14,9 +14,7 @@ function Explore({onAddBooking}) {
 
   const areas = [
     "All Locations",
-    "Woodlands",
-    "Sembawang",
-    "Yishun"
+    ...new Set(carParks.map(carPark => carPark.area))
   ];
 
   // Filter and sort car parks

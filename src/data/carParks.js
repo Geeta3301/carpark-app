@@ -1,7 +1,6 @@
 // car park information mock data (by Geeta)
 // The Home page uses these records to display rates and available-slot counts.
 
-
 const carParks = [
   {
     id: 1,
@@ -43,6 +42,39 @@ const carParks = [
     price: 1.40,
     image: "https://carro.co/sg/blog/wp-content/uploads/2017/09/causeway-point-building.jpg"
   },
+  {
+    id: 5,
+    name: "BM4 (Multi-storey Car Park)",
+    location: "35a Jln Rumah Tinggi, Singapore 151035",
+    area: "Bukit Merah",
+    availableLots: 30,
+    totalLots: 150,
+    price: 1.60,
+    image: "https://images.squarespace-cdn.com/content/v1/5ec4e376fcf62f0230f730fe/81592115-17b9-4bac-9c95-c24dab2de109/HDB-Carpark.png"
+    
+  },
+  {
+    id: 6,
+    name: "Bukit Merah Central Carpark",
+    location: "163 Bukit Merah Central, #04-3536 Block 163, Singapore 150163",
+    area: "Bukit Merah",
+    availableLots: 90,
+    totalLots: 200,
+    price: 1.40,
+    image: "https://dam.mediacorp.sg/image/upload/s--luyDhOyM--/c_fill,g_auto,h_676,w_1200/f_auto,q_auto/v1/tdy-migration/20210610_asplaces_0_0.jpg"
+    
+  },
+  {
+    id: 7,
+    name: "West Coast Park Car Park 3",
+    location: "70 W Coast Ave, Singapore 126759",
+    area: "Queenstown",
+    availableLots: 30,
+    totalLots: 150,
+    price: 1.30,
+    image: "https://www.nparks.gov.sg/images/default-source/parks-img/west-coast-park/west-coast-park-hero-path.jpg"
+    
+  }
 ];
 
 export default carParks;
