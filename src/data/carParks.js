@@ -30,8 +30,18 @@ const carParks = [
     area: "Sembawang",
     availableLots: 60,
     totalLots: 200,
-    price: 0.00,
+    price: 1.30,
     image: "https://www.streetdirectory.com/stock_images/travel/simg_show/11048348074434/136348/"
+  },
+  {
+    id: 4,
+    name: "Causeway Point Parking",
+    location: "1 Woodlands Square, Singapore 738099",
+    area: "Woodlands",
+    availableLots: 80,
+    totalLots: 300,
+    price: 1.40,
+    image: "https://carro.co/sg/blog/wp-content/uploads/2017/09/causeway-point-building.jpg"
   },
 ];
 

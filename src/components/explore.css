@@ -1,0 +1,326 @@
+/* Base Page Structure */
+.explore-page {
+  font-family: sans-serif;
+  background-color: #f7f9ff;
+  min-height: 100vh;
+  color: #142448;
+}
+
+/* Explore Header Banner Section */
+.explore-header {
+  background: linear-gradient(135deg, #0a1931 0%, #15305b 100%);
+  padding: 35px 8% 40px;
+  color: white;
+}
+
+.explore-header-content {
+  max-width: 800px;
+}
+
+.explore-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #76a5ff;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.explore-header h1 {
+  font-size: clamp(24px, 3.5vw, 34px);
+  font-weight: 800;
+  margin: 0 0 12px 0;
+  letter-spacing: -0.5px;
+}
+
+.explore-header p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #d0dcff;
+  margin: 0;
+}
+
+/* Main Body Layout */
+.explore-main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 5% 60px;
+}
+
+/* Integrated Unified Search Box */
+.explore-search-section {
+  margin-top: -24px; /* Overlaps header beautifully */
+  margin-bottom: 30px;
+}
+
+.explore-search-box {
+  background: white;
+  padding: 6px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 6px 24px rgba(25, 45, 85, 0.12);
+}
+
+.explore-search-input,
+.explore-location-select {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+}
+
+.explore-search-input {
+  flex: 2;
+  border-right: 1px solid #e2e8f0;
+}
+
+.explore-location-select {
+  flex: 1;
+}
+
+.explore-search-input span,
+.explore-location-select span {
+  font-size: 18px;
+  color: #647493;
+}
+
+.explore-search-input input,
+.explore-location-select select {
+  font-family: inherit;
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.explore-search-input input::placeholder {
+  color: #94a3b8;
+}
+
+/* Location Category Quick Tabs */
+.location-section {
+  margin-bottom: 40px;
+}
+
+.location-heading h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+  color: #10234b;
+}
+
+.location-heading p {
+  font-size: 14px;
+  color: #647493;
+  margin: 0 0 16px 0;
+}
+
+.location-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.location-tab {
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #e2e8f0;
+  background: white;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.location-tab:hover {
+  border-color: #2164ed;
+  background: #f8fafc;
+  color: #2164ed;
+}
+
+.location-tab.active {
+  background: #2164ed;
+  border-color: #2164ed;
+  color: white;
+}
+
+/* Results Formatting Grid and Heading Controllers */
+.results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 15px;
+}
+
+.results-heading h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  color: #10234b;
+}
+
+.results-heading p {
+  font-size: 14px;
+  color: #647493;
+  margin: 0;
+}
+
+.results-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+/* Checkbox Switch styling */
+.availability-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  user-select: none;
+}
+
+.availability-filter input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #2164ed;
+  cursor: pointer;
+}
+
+/* Sort Area Options Layout */
+.sort-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.sort-container select {
+  font-family: inherit;
+  background: white;
+  border: 1px solid #e2e8f0;
+  padding: 6px 12px;
+  border-radius: 6px;
+  outline: none;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+.sort-container select:focus {
+  border-color: #2164ed;
+}
+
+/* Cards Layout Grid Area */
+.explore-carpark-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+/* Empty Grid State Fallback Selector Block */
+.explore-empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  background: white;
+  padding: 50px 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(25, 45, 85, 0.05);
+  max-width: 500px;
+  margin: 30px auto;
+}
+
+.empty-icon {
+  font-size: 40px;
+  margin-bottom: 16px;
+}
+
+.explore-empty-state h3 {
+  font-size: 18px;
+  color: #10234b;
+  margin: 0 0 10px 0;
+}
+
+.explore-empty-state p {
+  font-size: 14px;
+  color: #647493;
+  line-height: 1.5;
+  margin: 0 0 20px 0;
+}
+
+.explore-empty-state button {
+  font-family: inherit;
+  background: #2164ed;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.explore-empty-state button:hover {
+  background: #154fc9;
+}
+
+/* Responsive Adaptive Sizing Framework Breakpoints */
+@media (max-width: 768px) {
+  .explore-header {
+    padding: 50px 5% 45px;
+  }
+
+  .explore-search-box {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 5px;
+  }
+
+  .explore-search-input {
+    border-right: none;
+    border-bottom: 1px solid #edf2f7;
+  }
+
+  .results-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .results-controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .results-controls {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .sort-container {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

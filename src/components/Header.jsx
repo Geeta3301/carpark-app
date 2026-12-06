@@ -1,8 +1,9 @@
 import React, { useState } from "react";
-import { User, Bell } from 'lucide-react'; // Added Bell icon here
+import { User, Bell } from 'lucide-react';
+import { NavLink } from "react-router-dom"; // 1. Import NavLink
 import "./Header.css";
 
-function Navbar() {
+function Header() {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   const toggleDropdown = () => {
@@ -10,40 +11,41 @@ function Navbar() {
   };
 
   return (
-    <nav className="navbar">
-      <div className="navbar-logo">
+    <nav className="header">
+      <div className="header-logo">
         <div className="logo-icon"></div>
         <h2>Park<span>Ease</span></h2>
       </div>
 
-      <div className="navbar-links">
-        <a href="/" className="active">Home</a>
-        <a href="/carparks">Car Parks</a>
-        <a href="/bookings">My Bookings</a>
-        <a href="/about">About</a>
-        <a href="/contact">Contact</a>
+      {/* 2. Swapped <a> tags out for <NavLink> */}
+      <div className="header-links">
+        <NavLink to="/" end>Home</NavLink>
+        <NavLink to="/explore">Explore</NavLink>
+        <NavLink to="/bookings">My Bookings</NavLink>
+        <NavLink to="/about">About</NavLink>
+        <NavLink to="/contact">Contact</NavLink>
       </div>
 
-      {/* Right side alignment container grouping notification and profile */}
-      <div className="navbar-actions">
-        <a href="/notifications" className="navbar-notification-btn" aria-label="View notifications">
+      <div className="header-actions">
+        {/* Swapped <a> out for a clean client-side NavLink here too */}
+        <NavLink to="/notifications" className="header-notification-btn" aria-label="View notifications">
           <Bell size={22} className="notification-icon" />
-        </a>
+        </NavLink>
 
         <div className="profile-container">
-          <button className="navbar-profile" onClick={toggleDropdown} aria-label="Toggle profile menu">
+          <button className="header-profile" onClick={toggleDropdown} aria-label="Toggle profile menu">
             <User size={22} className="profile-icon" />
           </button>
 
           {/* Dropdown Menu Conditional Rendering */}
           {isDropdownOpen && (
             <div className="profile-dropdown">
-              <a href="/dashboard/user" className="dropdown-item">
+              <NavLink to="/dashboard/user" className="dropdown-item" onClick={() => setIsDropdownOpen(false)}>
                 <span className="item-icon">User</span>
-              </a>
-              <a href="/dashboard/admin" className="dropdown-item">
+              </NavLink>
+              <NavLink to="/dashboard/admin" className="dropdown-item" onClick={() => setIsDropdownOpen(false)}>
                 <span className="item-icon">Admin</span>
-              </a>
+              </NavLink>
             </div>
           )}
         </div>
@@ -52,4 +54,4 @@ function Navbar() {
   );
 }
 
-export default Navbar;
+export default Header;
