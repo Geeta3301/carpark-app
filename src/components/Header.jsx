@@ -3,7 +3,7 @@ import { User, Bell } from 'lucide-react';
 import { NavLink } from "react-router-dom"; // 1. Import NavLink
 import "./Header.css";
 
-function Header() {
+function Header({role, setRole}) {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   const toggleDropdown = () => {
@@ -39,12 +39,17 @@ function Header() {
           {/* Dropdown Menu Conditional Rendering */}
           {isDropdownOpen && (
             <div className="profile-dropdown">
-              <NavLink to="/dashboard/user" className="dropdown-item" onClick={() => setIsDropdownOpen(false)}>
-                <span className="item-icon">User</span>
-              </NavLink>
-              <NavLink to="/dashboard/admin" className="dropdown-item" onClick={() => setIsDropdownOpen(false)}>
-                <span className="item-icon">Admin</span>
-              </NavLink>
+              <button 
+                className={`dropdown-item ${role === "user" ? "active" : ""}`} 
+                onClick={() => { setRole("user"); setIsDropdownOpen(false); }}
+              ><span className="item-icon">User View</span>
+              </button>
+
+              <button 
+                className={`dropdown-item ${role === "admin" ? "active" : ""}`} 
+                onClick={() => { setRole("admin"); setIsDropdownOpen(false); }}
+              ><span className="item-icon">Admin View</span>
+              </button>
             </div>
           )}
         </div>

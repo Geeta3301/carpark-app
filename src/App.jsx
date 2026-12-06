@@ -10,6 +10,7 @@ import Notifications from "./pages/Notifications";
 function App() {
   // 1. Core global state for bookings array
   const [bookings, setBookings] = useState([]);
+  const [role, setRole] = useState();
 
   // 2. Booking handler logic matching your schema
   const handleAddBooking = (carPark) => {
@@ -43,11 +44,11 @@ function App() {
         <BrowserRouter>
             {/* Routes selects the page that matches the current URL. */}
             <Routes>
-                <Route path="/" element={<Home onAddBooking={handleAddBooking} />} />
-                <Route path="/explore" element={<Explore onAddBooking={handleAddBooking}/>} />
-                <Route path="/bookings" element={<Bookings bookings={bookings} />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="/notifications" element={<Notifications />} />
+                <Route path="/" element={<Home role={role} setRole={setRole} onAddBooking={handleAddBooking} />} />
+                <Route path="/explore" element={<Explore role={role} setRole={setRole} onAddBooking={handleAddBooking} />} />
+                <Route path="/bookings" element={<Bookings role={role} setRole={setRole} bookings={bookings} />} />
+                <Route path="/contact" element={<Contact role={role} setRole={setRole} />} />
+                <Route path="/notifications" element={<Notifications role={role} setRole={setRole} />} />
             </Routes>
         </BrowserRouter>
     );

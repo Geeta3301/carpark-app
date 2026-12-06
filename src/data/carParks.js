@@ -51,7 +51,6 @@ const carParks = [
     totalLots: 150,
     price: 1.60,
     image: "https://images.squarespace-cdn.com/content/v1/5ec4e376fcf62f0230f730fe/81592115-17b9-4bac-9c95-c24dab2de109/HDB-Carpark.png"
-    
   },
   {
     id: 6,
@@ -62,7 +61,6 @@ const carParks = [
     totalLots: 200,
     price: 1.40,
     image: "https://dam.mediacorp.sg/image/upload/s--luyDhOyM--/c_fill,g_auto,h_676,w_1200/f_auto,q_auto/v1/tdy-migration/20210610_asplaces_0_0.jpg"
-    
   },
   {
     id: 7,
@@ -72,7 +70,17 @@ const carParks = [
     availableLots: 30,
     totalLots: 150,
     price: 1.30,
-    image: "https://www.nparks.gov.sg/images/default-source/parks-img/west-coast-park/west-coast-park-hero-path.jpg"
+    image: "https://www.nparks.gov.sg/images/default-source/parks-img/west-coast-park/west-coast-park-hero-path.jpg"  
+  },
+  {
+    id: 8,
+    name: "Commonwealth Drive Car Park",
+    location: "Commonwealth Dr, Singapore 149555",
+    area: "Commonwealth",
+    availableLots: 0,
+    totalLots: 60,
+    price: 1.10,
+    image: "https://saaarchitects.com.sg/media/pages/projects/commonwealth-towers/6ba24d5a3b-1705484289/commonwealth-towers-hero-1.jpg"
     
   }
 ];

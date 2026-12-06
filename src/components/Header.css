@@ -119,34 +119,41 @@
 /* Floating Dropdown Wrapper Box */
 .profile-dropdown {
   position: absolute;
-  top: 52px;
+  top: 100%;
   right: 0;
-  background: white;
-  width: 130px;
-  border-radius: 8px;
-  box-shadow: 0 4px 16px rgba(25, 45, 85, 0.12);
-  border: 1px solid #eef2f8;
-  padding: 5px 0;
+  margin-top: 8px;
+  background-color: #ffffff;
+  min-width: 160px;
+  padding: 6px 0;
   z-index: 100;
-  display: flex;
-  flex-direction: column;
 }
 
-/* Dropdown Item Link Styling */
+/* Frameless interactive items */
 .dropdown-item {
   display: flex;
   align-items: center;
-  text-decoration: none;
-  color: #142448;
-  font-weight: 600;
-  font-size: 14px;
+  width: 100%;
   padding: 10px 16px;
-  transition: background 0.15s, color 0.15s;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  color: #4a4a4a;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
+/* Subtle background accent only on hover */
 .dropdown-item:hover {
-  background: #f4f7fe;
-  color: #2164ed;
+  background-color: #f5f7fb;
+  color: #007bff; /* Optional accent color change on focus */
+}
+
+/* Bold text for active view indicator instead of a checkbox/box */
+.dropdown-item.active {
+  font-weight: 600;
+  color: #007bff;
 }
 
 /* Responsive Media Queries */

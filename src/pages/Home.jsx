@@ -5,10 +5,11 @@ import Footer from "../components/Footer";
 import SearchBar from "../components/SearchBar";
 import CarParkCard from "../components/CarParkCard";
 import carParks from "../data/carParks";
+import AdminHome from "./adminHome";
 
 import "../components/Home.css";
 
-function HomePage({onAddBooking}) {
+function HomePage({onAddBooking, role, setRole}) {
   const [filteredCarParks, setFilteredCarParks] = useState(carParks);
 
   const handleSearch = (filters) => {
@@ -31,10 +32,15 @@ function HomePage({onAddBooking}) {
     alert(`Viewing details for ${carPark.name}`);
   };
 
+  // if role is admin, admin home is rendered
+  if (role === "admin") {
+    return <AdminHome role={role} setRole={setRole} carParksList={filteredCarParks} />;
+  }
+
   return (
     <div className="homepage">
 
-      <Header />
+      <Header role={role} setRole={setRole} />
 
       {/* Hero Section */}
       <section className="hero-section">
