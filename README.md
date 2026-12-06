@@ -404,14 +404,6 @@ Shared/integrated work: `App.jsx` connects the pages and holds app-level role, b
 
 | Page                            | Screenshot                      |
 | ------------------------------- | ------------------------------- |
-| Home (driver)                   | `screenshots/home.png`          |
-| Explore with filters            | `screenshots/explore.png`       |
-| Car park details modal          | `screenshots/modal.png`         |
-| My Bookings + validation errors | `screenshots/bookings.png`      |
-| Notifications                   | `screenshots/notifications.png` |
-| Admin Control Panel             | `screenshots/admin.png`         |
-| Page | Screenshot |
-|---|---|
 | Home (driver) | `screenshots/homepage img.png` |
 | Explore with filters | `screenshots/explorepage img.png` |
 | Car park details modal | `screenshots/carpark_details img.png` |
