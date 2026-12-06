@@ -8,7 +8,7 @@ import "../components/Notifications.css";
 // Use the first mock user to represent the currently logged-in driver.
 const currentUser = users[0];
 
-function Notifications() {
+function Notifications({ role, setRole}) {
     // Show only the static notifications assigned to the mock current user.
     const userNotifications = notifications.filter(
         (notification) => notification.userId === currentUser.userId
