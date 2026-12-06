@@ -1,51 +1,49 @@
-import React, { useState } from "react";
-import { UserRound, MapPin, Bell } from "lucide-react";
+import React, {useState} from "react";
+import {User} from 'lucide-react';
 import "./Header.css";
 
-function Header({ pageTitle }) {
-    const [isDropDown, setIsDropDown] = useState(false);
+function Navbar() {
+  // State to manage whether the dropdown is open or closed
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
-    return (
-        <header className={`header${pageTitle ? " header--title-only" : ""}`}>
-            {pageTitle ? (
-                <h1 className="header-title">{pageTitle}</h1>
-            ) : (
-                <>
-                    {/* Profile Menu Wrapper */}
-                    <div className="profile-wrapper">
-                        <div className="profile" onClick={() => setIsDropDown(!isDropDown)}>
-                            <UserRound size={24} />
-                        </div>
+  const toggleDropdown = () => {
+    setIsDropdownOpen(!isDropdownOpen);
+  };
 
-                        {/* Dropdown Menu */}
-                        {isDropDown && (
-                            <div className="dropdown-menu">
-                                <a href="/user">User</a>
-                                <a href="/admin">Admin</a>
-                                <button onClick={() => console.log("Logging out...")}>
-                                    Log Out
-                                </button>
-                            </div>
-                        )}
-                    </div>
+  return (
+    <nav className="navbar">
+      <div className="navbar-logo">
+        <div className="logo-icon"></div>
+        <h2>Park<span>Ease</span></h2>
+      </div>
 
-                    {/* Location */}
-                    <div className="location">
-                        <span>Location</span>
-                        <div className="location-name">
-                            <MapPin size={16} />
-                            <h4>Current Location</h4>
-                        </div>
-                    </div>
+      <div className="navbar-links">
+        <a href="/" className="active">Home</a>
+        <a href="/carparks">Car Parks</a>
+        <a href="/bookings">My Bookings</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+      </div>
 
-                    {/* Notification Icon */}
-                    <a href="/notifications" className="notification">
-                        <Bell size={24} />
-                    </a>
-                </>
-            )}
-        </header>
-    );
+      <div className="profile-container">
+        <button className="navbar-profile" onClick={toggleDropdown} aria-label="Toggle profile menu">
+          <User size={22} className="profile-icon" />
+        </button>
+
+        {/* Dropdown Menu Conditional Rendering */}
+        {isDropdownOpen && (
+          <div className="profile-dropdown">
+            <a href="/dashboard/user" className="dropdown-item">
+              <span className="item-icon">User</span>
+            </a>
+            <a href="/dashboard/admin" className="dropdown-item">
+              <span className="item-icon">Admin</span>
+            </a>
+          </div>
+        )}
+      </div>
+    </nav>
+  );
 }
 
-export default Header;
+export default Navbar;

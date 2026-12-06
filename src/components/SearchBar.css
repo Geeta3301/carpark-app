@@ -1,59 +1,84 @@
-/* Main search container */
 .search-bar {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    margin: 20px 0;
+  font-family: sans-serif;
+  background: white;
+  padding: 10px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.16);
 }
 
-/* Search input  */
-.search-input {
-    display: flex;
-    align-items: center;
-    flex: 1;
-    background-color: white;
-    border-radius: 30px;
-    padding: 13px 19px;
-    gap: 10px;
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  flex: 1;
+  min-width: 0;
+  border-right: 1px solid #dce2ef;
 }
 
-/* Search icon */
-.search-icon {
-    color: #888;
-    flex-shrink: 0;
+.search-field span {
+  font-size: 20px;
+  color: #142b55;
 }
 
-/* Input field */
-.search-input input {
-    flex: 1;
-    min-width: 0;
-    border: none;
-    outline: none;
-    font-size: 14px;
-    color: #333;
-    background: transparent;
+.search-field input,
+.search-field select {
+  font-family: inherit;
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: #253858;
 }
 
-.search-input input::placeholder {
-    color: #999;
+.search-field input::placeholder {
+  color: #8792a8;
 }
 
-/* Filter button */
-.filter-button {
-    width: 45px;
-    height: 45px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #2373f4;
-    color: white;
-    border: none;
-    border-radius: 50%;
-    cursor: pointer;
-    transition: background-color 0.2s;
+.search-button {
+  font-family: inherit;
+  border: none;
+  background: #2164ed;
+  color: white;
+  border-radius: 30px;
+  padding: 15px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+  white-space: nowrap;
 }
 
-.filter-button:hover {
-    background-color: #155fd6;
+.search-button:hover {
+  background: #154fc9;
+}
+
+@media (max-width: 850px) {
+  .search-bar {
+    flex-wrap: wrap;
+  }
+
+  .search-field {
+    flex: 1 1 40%;
+  }
+
+  .search-button {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-field {
+    flex: 1 1 100%;
+    border-right: none;
+    border-bottom: 1px solid #edf0f5;
+  }
 }

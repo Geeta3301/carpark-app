@@ -1,30 +1,193 @@
-.home-container main {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 0 24px 24px;
+.homepage {
+  font-family: sans-serif;
+  min-height: 100vh;
+  background: #f7f9ff;
 }
 
-.home-container main > section:first-child {
-    text-align: center;
+/* Hero Section */
+
+.hero-section {
+  min-height: 350px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 25, 65, 0.85),
+      rgba(5, 25, 65, 0.25)
+    ),
+    url("https://media.istockphoto.com/id/1775759189/photo/roof-top-garden-and-playground-above-a-carpark-in-singapore.jpg");
+
+  background-size: cover;
+  background-position: center;
+  position: relative;
 }
 
-.home-container main > section:first-child h1 {
-    margin-top: 24px;
+.hero-overlay {
+  min-height: 350px;
+  padding: 45px 8% 0;
+  position: relative;
 }
 
-.home-container .search-bar,
-.home-container .category-container {
-    max-width: 640px;
-    margin-right: auto;
-    margin-left: auto;
+.hero-content {
+  color: white;
 }
 
-.home-container .category-container {
-    justify-content: center;
+.hero-content h1 {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(36px, 4vw, 60px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  margin-bottom: 8px;
 }
 
-.home-container .carpark-selection > h2 {
-    text-align: center;
+.hero-content h1 span {
+  color: #76a5ff;
+  font-style: italic;
 }
+
+.hero-content p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #f0f4ff;
+}
+
+.hero-search {
+  position: absolute;
+  bottom: -30px;
+  left: 8%;
+  right: 8%;
+  z-index: 2;
+}
+
+/* Main Content */
+
+.main-content {
+  padding: 65px 5% 20px;
+}
+
+.carpark-section {
+  max-width: 1550px;
+  margin: 0 auto;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+  gap: 15px;
+}
+
+.section-heading h2 {
+  color: #10234b;
+  font-size: 30px;
+  margin: 0 0 5px;
+}
+
+.section-heading p {
+  color: #647493;
+  font-size: 15px;
+  margin: 0;
+}
+
+.view-all-button {
+  text-decoration: none;
+  color: #2164ed;
+  border: 1px solid #2164ed;
+  border-radius: 25px;
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.view-all-button:hover {
+  background: #2164ed;
+  color: white;
+}
+
+/* Car Park Grid */
+
+.carpark-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  color: #647493;
+}
+
+.no-results h3 {
+  color: #10234b;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .carpark-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-overlay {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .hero-search {
+    left: 5%;
+    right: 5%;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-section,
+  .hero-overlay {
+    min-height: 400px;
+  }
+
+  .hero-overlay {
+    padding: 40px 20px 0;
+  }
+
+  .hero-content h1 {
+    font-size: 36px;
+  }
+
+  .hero-content p {
+    font-size: 13px;
+  }
+
+  .hero-content p br {
+    display: none;
+  }
+
+  .hero-search {
+    left: 20px;
+    right: 20px;
+    bottom: -100px;
+  }
+
+  .main-content {
+    padding: 125px 18px 20px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .section-heading h2 {
+    font-size: 25px;
+  }
+
+  .carpark-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

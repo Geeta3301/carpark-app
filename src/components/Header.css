@@ -1,123 +1,153 @@
-/* Container to keep dropdown aligned with the icon */
-.profile-wrapper {
-    position: relative;
-    display: inline-block;
+.navbar {
+  font-family: sans-serif;
+  height: 70px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  position: relative;
+  z-index: 10;
 }
 
-/* Float the dropdown cleanly below the icon */
-.dropdown-menu {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    margin-top: 6px;
-    min-width: 120px;
-    background-color: #ffffff;
-    border: 1px solid #cccccc;
-    border-radius: 4px;
-    padding: 8px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-/* Dropdown items styling */
-.dropdown-menu a {
-    text-decoration: none;
-    color: #333333;
-    font-size: 14px;
+.logo-icon {
+  background: #2164ed;
+  color: white;
+  border-radius: 12px;
+  padding: 9px;
+  font-size: 23px;
 }
 
-.dropdown-menu button {
-    background: none;
-    border: none;
-    padding: 0;
-    color: #ff0000;
-    text-align: left;
-    font-size: 14px;
-    cursor: pointer;
+.navbar-logo h2 {
+  font-size: 25px;
+  font-weight: 800;
+  color: #10234b;
+  margin: 0;
 }
 
-/*header container*/
-.header {
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem;
-    background-color: #f0f0f0;
+.navbar-logo h2 span {
+  color: #2164ed;
 }
 
-.header--title-only {
-    justify-content: center;
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.header-title {
-    margin: 0;
-    font-size: 1.25rem;
+.navbar-links a {
+  text-decoration: none;
+  color: #142448;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 12px 22px;
+  border-radius: 30px;
+  transition: 0.2s;
 }
 
-/*Profile Icon*/
-.profile {
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #e5eaf0;
-    border-radius: 50%;
-    color: #333;
+.navbar-links a:hover,
+.navbar-links a.active {
+  background: #2164ed;
+  color: white;
 }
 
-/*notification icon*/
-.notification {
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #e5eaf0;
-    border-radius: 50%;
-    color: #333;
-    text-decoration: none;
+.profile-container {
+  position: relative;
+  font-family: sans-serif;
 }
 
-/* Location section */
-.location {
+.navbar-profile {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #edf2ff;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+}
+
+.navbar-profile:hover {
+  background: #dbe4ff; /* Slight darken on hover */
+}
+
+.profile-icon {
+  color: #2164ed; /* Colors the icon to match your ParkEase blue theme */
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 16px;
+  }
+
+  .navbar-links {
+    gap: 2px;
+  }
+
+  .navbar-links a {
+    padding: 9px;
+    font-size: 11px;
+  }
+
+  .navbar-logo h2 {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 520px) {
+  .navbar-links {
+    display: none;
+  }
+}
+
+/* Container to anchor the dropdown layout box */
+.profile-container {
+  position: relative;
+  font-family: sans-serif;
+}
+
+/* Floating Dropdown Wrapper Box */
+.profile-dropdown {
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  top: 52px; /* Positions it directly below your profile circle button */
+  right: 0;   /* Aligns it perfectly with the right wall of the screen */
+  background: white;
+  width: 130px; /* Kept narrow and clean */
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(25, 45, 85, 0.12);
+  border: 1px solid #eef2f8;
+  padding: 5px 0;
+  z-index: 100;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 4px;
 }
 
-.location span {
-  font-size: 12px;
-  color: #777;
-}
-
-.location-name {
+/* Dropdown Item Link Styling */
+.dropdown-item {
   display: flex;
   align-items: center;
-  gap: 5px;
+  text-decoration: none;
+  color: #142448;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 16px;
+  transition: background 0.15s, color 0.15s;
 }
 
-.location-name h4 {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 500;
+.dropdown-item:hover {
+  background: #f4f7fe;
+  color: #2164ed; /* Changes text color to your brand blue on hover */
 }
 
-/* Give header controls feedback while they are being pressed. */
-.profile,
-.notification,
-.dropdown-menu button {
-  transition: opacity 0.12s ease;
+.item-icon {
+  width: 100%; /* Ensures the target click area covers the full row text width */
 }
 
-.profile:active,
-.notification:active,
-.dropdown-menu button:active {
-  opacity: 0.65;
-}
