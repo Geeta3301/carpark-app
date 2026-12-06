@@ -23,7 +23,7 @@ const contactOptions = [
 function Contact({role, setRole}) {
     return (
         <div className="contact-page">
-            <Header />
+            <Header  role={role} setRole={setRole} />
 
             <section className="contact-header">
                 <div className="contact-header-content">

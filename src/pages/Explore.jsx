@@ -7,7 +7,7 @@ import initialCarParks from "../data/carParks";
 
 import "../components/explore.css";
 
-function Explore({onAddBooking, carParks = initialCarParks}) {
+function Explore({ role, setRole, onAddBooking, carParks = initialCarParks}) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedArea, setSelectedArea] = useState("All Locations");
   const [availableOnly, setAvailableOnly] = useState(false);

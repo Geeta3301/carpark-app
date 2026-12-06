@@ -8,7 +8,7 @@ import AdminHome from "./adminHome";
 
 import "../components/Home.css";
 
-function HomePage({onAddBooking, role, setRole, carParks, setCarParks}) {
+function Home({onAddBooking, role, setRole, carParks, setCarParks}) {
   const [searchFilters, setSearchFilters] = useState(null);
 
   const handleSearch = (filters) => {
