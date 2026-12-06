@@ -2,7 +2,7 @@
 
 **Module:** C304 Cloud App Development
 **Assessment:** CA1 – Frontend Solution Proposal and Prototype
-**Team:** [Student 1 Name (ID)], [Thein (25040396)]
+**Team:** [Geetarosshni G (25023127)], [Thein (25040396)]
 **GitHub repository:** [https://github.com/Geeta3301/carpark-app.git]
 
 ---
