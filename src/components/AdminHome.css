@@ -1,6 +1,4 @@
-/* ==========================================================================
-   Admin Page Layout Configuration
-   ========================================================================== */
+/* Admin Page Layout Configuration */
 
 .admin-view {
   background-color: #f8f9fa; /* Light grey backdrop to distinguish from consumer views */
@@ -26,9 +24,7 @@
   margin: 0;
 }
 
-/* ==========================================================================
-   KPI Dashboard Metrics Grid
-   ========================================================================== */
+/* KPI Dashboard Metrics Grid */
 
 .admin-metrics-grid {
   display: grid;
@@ -74,9 +70,7 @@
   color: #28a745;
 }
 
-/* ==========================================================================
-   Admin Management Data Table Container
-   ========================================================================== */
+/* Admin Management Data Table Container */
 
 .admin-table-section {
   background-color: #ffffff;
@@ -133,9 +127,7 @@
   color: #1a1a1a;
 }
 
-/* ==========================================================================
-   Action Control UI Buttons
-   ========================================================================== */
+/* Action Control UI Buttons */
 
 .admin-edit-button {
   background-color: #f1f3f5;
@@ -158,5 +150,29 @@
 }
 
 .admin-edit-button:active {
+  transform: scale(0.98);
+}
+
+.admin-delete-button {
+  background-color: #fff5f5;
+  color: #e03131;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.admin-delete-button:hover {
+  background-color: #ffe3e3;
+  color: #c92a2a;
+}
+
+.admin-delete-button:active {
   transform: scale(0.98);
 }

@@ -1,11 +1,11 @@
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 
-function Contact() {
+function Contact({role, setRole}) {
     return (
         <div>
             {/* Keep the shared header and footer available on every page. */}
-            <Header />
+            <Header role={role} setRole={setRole}/>
             <main>
                 {/* Contact page content will be added here. */}
                 <h1>Contact</h1>

@@ -1,5 +1,5 @@
+// User home page made by Geeta
 import React, { useState } from "react";
-
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import SearchBar from "../components/SearchBar";
@@ -9,7 +9,7 @@ import AdminHome from "./adminHome";
 
 import "../components/Home.css";
 
-function HomePage({onAddBooking, role, setRole}) {
+function Home({onAddBooking, role, setRole}) {
   const [filteredCarParks, setFilteredCarParks] = useState(carParks);
 
   const handleSearch = (filters) => {
@@ -32,9 +32,33 @@ function HomePage({onAddBooking, role, setRole}) {
     alert(`Viewing details for ${carPark.name}`);
   };
 
-  // if role is admin, admin home is rendered
-  if (role === "admin") {
-    return <AdminHome role={role} setRole={setRole} carParksList={filteredCarParks} />;
+  // Function to edit car park property values dynamically
+  const handleUpdateCarParkData = (id, updatedFields) => {
+    const updatedList = filteredCarParks.map((park) => 
+      park.id === id ? { ...park, ...updatedFields } : park
+    );
+    setFilteredCarParks(updatedList);
+  };
+
+  // Add the Delete function handler
+  const handleDeleteCarPark = (id) => {
+    const confirmDelete = window.confirm("Are you sure you want to delete this car park site?");
+    if (confirmDelete) {
+      const updatedList = filteredCarParks.filter((park) => park.id !== id);
+      setFilteredCarParks(updatedList);
+    }
+  };
+
+   if (role === "admin") {
+    return (
+      <AdminHome
+        role={role} 
+        setRole={setRole} 
+        carParksList={filteredCarParks} 
+        onUpdateCarParks={handleUpdateCarParkData}
+        onDeleteCarPark={handleDeleteCarPark}
+      />
+    );
   }
 
   return (
@@ -117,5 +141,5 @@ function HomePage({onAddBooking, role, setRole}) {
   );
 }
 
-export default HomePage;
+export default Home;
 

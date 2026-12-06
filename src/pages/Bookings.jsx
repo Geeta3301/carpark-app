@@ -12,7 +12,7 @@ import users from "../data/users";
 // Pretend the first user in the mock data is the person logged in.
 const currentUser = users[0];
 
-function Bookings() {
+function Bookings({role, setRole}) {
     // Store all bookings, and the status filter that is currently selected.
     const [bookingList, setBookingList] = useState(bookings);
     const [selectedStatus, setSelectedStatus] = useState("All");
@@ -62,7 +62,7 @@ function Bookings() {
     return (
         <div className="bookings-container">
             {/* Shared profile, location, and notification header. */}
-            <Header />
+            <Header role={role} setRole={setRole}/>
 
             <main>
                 <h1>My Bookings</h1>

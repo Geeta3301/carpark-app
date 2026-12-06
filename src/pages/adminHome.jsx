@@ -1,61 +1,152 @@
-import React from "react";
+import React, { useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import "../components/AdminHome.css"
+import "../components/AdminHome.css";
 
-function AdminHome({ role, setRole, carParksList }) {
+function AdminHome({ role, setRole, carParksList, onUpdateCarParks, onDeleteCarPark }) {
+  // Track which car park ID is currently being modified
+  const [editingId, setEditingId] = useState(null);
+  
+  // Local temporary form state holding modified row data
+  const [editFormData, setEditFormData] = useState({
+    price: 0,
+    availableLots: 0,
+    totalLots: 0
+  });
+
+  // Switch a specific row into editing mode and clone its current values
+  const handleEditClick = (carPark) => {
+    setEditingId(carPark.id);
+    setEditFormData({
+      price: carPark.price,
+      availableLots: carPark.availableLots,
+      totalLots: carPark.totalLots
+    });
+  };
+
+  // Commit the changes back up to the parent array state wrapper
+  const handleSaveClick = (id) => {
+    onUpdateCarParks(id, {
+      price: parseFloat(editFormData.price),
+      availableLots: parseInt(editFormData.availableLots, 10),
+      totalLots: parseInt(editFormData.totalLots, 10)
+    });
+    setEditingId(null); // Exit editing mode
+  };
+
+  const handleCancelClick = () => {
+    setEditingId(null);
+  };
+
   return (
     <div className="homepage admin-view">
       <Header role={role} setRole={setRole} />
       
       <main className="main-content" style={{ padding: "40px 20px" }}>
-        <div className="admin-header" style={{ marginBottom: "30px" }}>
+        <div className="admin-header">
           <h1>Admin Control Panel</h1>
           <p>Monitor system logs, manage parking rates, and override total capacities.</p>
         </div>
 
-        {/* KPI Dashboard Metrics Cards */}
-        <div className="admin-metrics-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "20px", marginBottom: "40px" }}>
-          <div className="metric-card" style={{ background: "#fff", padding: "20px", borderRadius: "8px", boxShadow: "0 2px 10px rgba(0,0,0,0.05)" }}>
+        <div className="admin-metrics-grid">
+          <div className="metric-card">
             <h3>Total Sites</h3>
-            <p style={{ fontSize: "28px", fontWeight: "bold", color: "#007bff", margin: "10px 0 0 0" }}>{carParksList.length}</p>
+            <p className="metric-value blue">{carParksList.length}</p>
           </div>
-          <div className="metric-card" style={{ background: "#fff", padding: "20px", borderRadius: "8px", boxShadow: "0 2px 10px rgba(0,0,0,0.05)" }}>
+          <div className="metric-card">
             <h3>Live Booked Slots</h3>
-            <p style={{ fontSize: "28px", fontWeight: "bold", color: "#28a745", margin: "10px 0 0 0" }}>142</p>
+            <p className="metric-value green">142</p>
           </div>
         </div>
 
-        {/* Admin Management Table */}
-        <section className="admin-table-section" style={{ background: "#fff", padding: "25px", borderRadius: "8px", boxShadow: "0 2px 15 rgba(0,0,0,0.05)" }}>
-          <h2 style={{ marginBottom: "20px" }}>Manage Fleet Capacities</h2>
-          <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left" }}>
+        <section className="admin-table-section">
+          <h2>Manage Fleet Capacities</h2>
+          <table className="admin-data-table">
             <thead>
-              <tr style={{ borderBottom: "2px solid #eee", paddingBottom: "10px" }}>
-                <th style={{ padding: "12px" }}>Car Park Name</th>
+              <tr>
+                <th>Car Park Name</th>
                 <th>Area</th>
                 <th>Rate / Hr</th>
                 <th>Available Lots</th>
+                <th>Total Lots</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody>
-              {carParksList.map((carPark) => (
-                <tr key={carPark.id} style={{ borderBottom: "1px solid #eee" }}>
-                  <td style={{ padding: "16px 12px", fontWeight: "500" }}>{carPark.name}</td>
-                  <td>{carPark.area}</td>
-                  <td>${carPark.price.toFixed(2)}</td>
-                  <td>{carPark.availableLots} / {carPark.totalLots}</td>
-                  <td>
-                    <button 
-                      style={{ background: "#f5f7fb", border: "none", padding: "6px 12px", borderRadius: "4px", cursor: "pointer" }}
-                      onClick={() => alert(`Modify capacity workflow for ${carPark.name}`)}
-                    >
-                      Edit ⚙️
-                    </button>
-                  </td>
-                </tr>
-              ))}
+              {carParksList.map((carPark) => {
+                const isEditing = editingId === carPark.id;
+                
+                return (
+                  <tr key={carPark.id} className={isEditing ? "row-editing" : ""}>
+                    <td className="admin-carpark-name">{carPark.name}</td>
+                    <td>{carPark.area}</td>
+                    
+                    {/* Rate / Hour Input Row cell handling */}
+                    <td>
+                      {isEditing ? (
+                        <div className="admin-input-wrapper">
+                          <span>$</span>
+                          <input 
+                            type="number" 
+                            step="0.10"
+                            value={editFormData.price}
+                            onChange={(e) => setEditFormData({ ...editFormData, price: e.target.value })}
+                          />
+                        </div>
+                      ) : (
+                        `$${carPark.price.toFixed(2)}`
+                      )}
+                    </td>
+
+                    {/* Available Lots Input cell handling */}
+                    <td>
+                      {isEditing ? (
+                        <input 
+                          type="number" 
+                          className="admin-inline-input"
+                          value={editFormData.availableLots}
+                          onChange={(e) => setEditFormData({ ...editFormData, availableLots: e.target.value })}
+                        />
+                      ) : (
+                        carPark.availableLots
+                      )}
+                    </td>
+
+                    {/* Total Lots Input cell handling */}
+                    <td>
+                      {isEditing ? (
+                        <input 
+                          type="number" 
+                          className="admin-inline-input"
+                          value={editFormData.totalLots}
+                          onChange={(e) => setEditFormData({ ...editFormData, totalLots: e.target.value })}
+                        />
+                      ) : (
+                        carPark.totalLots
+                      )}
+                    </td>
+
+                    {/* Dynamic Action Buttons Swapping configuration block */}
+                    <td>
+                      {isEditing ? (
+                        <div className="admin-action-group">
+                          <button className="admin-btn admin-btn-save" onClick={() => handleSaveClick(carPark.id)}>Save</button>
+                          <button className="admin-btn admin-btn-cancel" onClick={handleCancelClick}>Cancel</button>
+                        </div>
+                      ) : (
+                        <div className="admin-action-group">
+                        <button className="admin-edit-button" onClick={() => handleEditClick(carPark)}>
+                            Edit
+                        </button>
+                        <button className="admin-delete-button" onClick={() => onDeleteCarPark(carPark.id)}>
+                            Delete
+                        </button>
+                        </div>
+                        )}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </section>

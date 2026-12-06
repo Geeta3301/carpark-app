@@ -16,7 +16,7 @@ function Notifications() {
 
     return (
         <div className="notifications-page">
-            <Header pageTitle="Notification" />
+            <Header pageTitle="Notification" role={role} setRole={setRole} />
 
             <main className="notifications-content">
                 <div className="notifications-heading">

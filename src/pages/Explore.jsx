@@ -1,3 +1,4 @@
+// User explore page made by Geeta
 import React, { useMemo, useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -6,7 +7,7 @@ import carParks from "../data/carParks";
 
 import "../components/explore.css";
 
-function Explore({onAddBooking}) {
+function Explore({onAddBooking, role, setRole}) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedArea, setSelectedArea] = useState("All Locations");
   const [availableOnly, setAvailableOnly] = useState(false);
@@ -67,7 +68,7 @@ function Explore({onAddBooking}) {
   return (
     <div className="explore-page">
 
-      <Header />
+      <Header role={role} setRole={setRole} />
 
       {/* Explore Header */}
       <section className="explore-header">
