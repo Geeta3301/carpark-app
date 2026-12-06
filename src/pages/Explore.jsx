@@ -6,7 +6,7 @@ import carParks from "../data/carParks";
 
 import "../components/explore.css";
 
-function Explore() {
+function Explore({onAddBooking}) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedArea, setSelectedArea] = useState("All Locations");
   const [availableOnly, setAvailableOnly] = useState(false);
@@ -185,6 +185,7 @@ function Explore() {
                   key={carPark.id}
                   carPark={carPark}
                   onViewDetails={handleViewDetails}
+                  onBook={onAddBooking}
                 />
               ))
             ) : (

@@ -75,7 +75,7 @@ function HomePage() {
               </p>
             </div>
 
-            <a href="/carparks" className="view-all-button">
+            <a href="/explore" className="view-all-button">
               View All Car Parks →
             </a>
           </div>

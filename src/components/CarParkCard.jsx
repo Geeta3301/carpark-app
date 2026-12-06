@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./CarParkCard.css";
 
-function CarParkCard({ carPark }) {
+function CarParkCard({ carPark, onBook }) {
   const [isFavourite, setIsFavourite] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
 
@@ -84,7 +84,10 @@ function CarParkCard({ carPark }) {
               <button 
                 className="modal-book-button" 
                 disabled={!hasSlots} 
-                onClick={() => setShowDetails(false)}
+                onClick={() => {
+                  onBook(carPark); // Runs your App.js root state booking function
+                  setShowDetails(false); // Closes the modal popup window
+                }}
               >
                 {hasSlots ? "Book Parking →" : "Fully Occupied"}
               </button>
@@ -98,58 +101,3 @@ function CarParkCard({ carPark }) {
 }
 
 export default CarParkCard;
-
-
-
-
-// function CarParkCard({carPark, onViewDetails, detailsLabel = "View Details"
-// }) {
-//     return (
-//         <div className="carpark-card">
-//             <img
-//                 src={carPark.image}
-//                 alt={carPark.name}
-//                 className="carpark-image"
-//             />
-
-//             <div className="carpark-details">
-//                 <div className="carpark-header">
-//                     <div>
-//                         <h3>{carPark.name}</h3>
-//                         <p className="carpark-location">
-//                             <MapPin size={16} />
-//                             {carPark.location}
-//                         </p>
-//                     </div>
-
-//                     <span className="carpark-distance">
-//                         {carPark.distance}
-//                     </span>
-//                 </div>
-
-//                 <div className="carpark-info">
-//                     <span>  
-//                         {carPark.availableSlots} / {carPark.totalSlots} slots available
-//                     </span>
-
-//                     <span>
-//                         <Clock size={16} />
-//                         ${carPark.hourlyRate.toFixed(2)} / hr
-                    
-//                     </span>
-//                 </div>
-
-//                 <button
-//                     type="button"
-//                     className="view-carpark-btn"
-//                     onClick={onViewDetails ? () => onViewDetails(carPark) : undefined}
-//                 >
-//                     {detailsLabel}
-//                     <ArrowRight size={16} />
-//                 </button>
-//             </div>
-//         </div>
-//     );
-// }
-
-// export default CarParkCard;
