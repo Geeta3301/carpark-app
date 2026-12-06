@@ -1,9 +1,8 @@
-import React, {useState} from "react";
-import {User} from 'lucide-react';
+import React, { useState } from "react";
+import { User, Bell } from 'lucide-react'; // Added Bell icon here
 import "./Header.css";
 
 function Navbar() {
-  // State to manage whether the dropdown is open or closed
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   const toggleDropdown = () => {
@@ -25,22 +24,29 @@ function Navbar() {
         <a href="/contact">Contact</a>
       </div>
 
-      <div className="profile-container">
-        <button className="navbar-profile" onClick={toggleDropdown} aria-label="Toggle profile menu">
-          <User size={22} className="profile-icon" />
-        </button>
+      {/* Right side alignment container grouping notification and profile */}
+      <div className="navbar-actions">
+        <a href="/notifications" className="navbar-notification-btn" aria-label="View notifications">
+          <Bell size={22} className="notification-icon" />
+        </a>
 
-        {/* Dropdown Menu Conditional Rendering */}
-        {isDropdownOpen && (
-          <div className="profile-dropdown">
-            <a href="/dashboard/user" className="dropdown-item">
-              <span className="item-icon">User</span>
-            </a>
-            <a href="/dashboard/admin" className="dropdown-item">
-              <span className="item-icon">Admin</span>
-            </a>
-          </div>
-        )}
+        <div className="profile-container">
+          <button className="navbar-profile" onClick={toggleDropdown} aria-label="Toggle profile menu">
+            <User size={22} className="profile-icon" />
+          </button>
+
+          {/* Dropdown Menu Conditional Rendering */}
+          {isDropdownOpen && (
+            <div className="profile-dropdown">
+              <a href="/dashboard/user" className="dropdown-item">
+                <span className="item-icon">User</span>
+              </a>
+              <a href="/dashboard/admin" className="dropdown-item">
+                <span className="item-icon">Admin</span>
+              </a>
+            </div>
+          )}
+        </div>
       </div>
     </nav>
   );
