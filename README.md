@@ -363,12 +363,12 @@ Shared work: `App.jsx` (routing and shared state), `Header`, `Footer` – [state
 
 | Page | Screenshot |
 |---|---|
-| Home (driver) | `screenshots/home.png` |
-| Explore with filters | `screenshots/explore.png` |
-| Car park details modal | `screenshots/modal.png` |
-| My Bookings + validation errors | `screenshots/bookings.png` |
+| Home (driver) | `screenshots/homepage img.png` |
+| Explore with filters | `screenshots/explorepage img.png` |
+| Car park details modal | `screenshots/carpark_details img.png` |
+| My Bookings + validation errors | `screenshots/bookingspage img.png` |
 | Notifications | `screenshots/notifications.png` |
-| Admin Control Panel | `screenshots/admin.png` |
+| Admin Control Panel | `screenshots/admin dashboard.png` |
 
 ---
 
