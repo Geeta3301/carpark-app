@@ -1,32 +1,37 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import SearchBar from "../components/SearchBar";
 import CarParkCard from "../components/CarParkCard";
-import carParks from "../data/carParks";
 import AdminHome from "./adminHome";
 
 import "../components/Home.css";
 
-function HomePage({onAddBooking, role, setRole}) {
-  const [filteredCarParks, setFilteredCarParks] = useState(carParks);
+function HomePage({onAddBooking, role, setRole, carParks, setCarParks}) {
+  const [searchFilters, setSearchFilters] = useState(null);
 
   const handleSearch = (filters) => {
-    const results = carParks.filter((park) => {
+    setSearchFilters(filters);
+  };
+
+  const filteredCarParks = useMemo(() => {
+    if (!searchFilters) {
+      return carParks;
+    }
+
+    return carParks.filter((park) => {
       const matchesName = park.name
         .toLowerCase()
-        .includes(filters.searchTerm.toLowerCase());
+        .includes(searchFilters.searchTerm.toLowerCase());
 
       const matchesArea =
-        filters.area === "All Areas" ||
-        park.area === filters.area;
+        searchFilters.area === "All Areas" ||
+        park.area === searchFilters.area;
 
       return matchesName && matchesArea;
     });
-
-    setFilteredCarParks(results);
-  };
+  }, [carParks, searchFilters]);
 
   const handleViewDetails = (carPark) => {
     alert(`Viewing details for ${carPark.name}`);
@@ -34,7 +39,14 @@ function HomePage({onAddBooking, role, setRole}) {
 
   // if role is admin, admin home is rendered
   if (role === "admin") {
-    return <AdminHome role={role} setRole={setRole} carParksList={filteredCarParks} />;
+    return (
+      <AdminHome
+        role={role}
+        setRole={setRole}
+        carParksList={carParks}
+        setCarParks={setCarParks}
+      />
+    );
   }
 
   return (

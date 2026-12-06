@@ -1,162 +1,342 @@
-/* ==========================================================================
-   Admin Page Layout Configuration
-   ========================================================================== */
-
 .admin-view {
-  background-color: #f8f9fa; /* Light grey backdrop to distinguish from consumer views */
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background: #f7f9ff;
+}
+
+.admin-main {
+  width: min(1400px, 100%);
+  flex: 1;
+  margin: 0 auto;
+  padding: 38px 5% 80px;
+}
+
+.admin-header,
+.admin-form-heading,
+.admin-table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
 
 .admin-header {
-  margin-bottom: 32px;
+  margin-bottom: 28px;
+}
+
+.admin-eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #2164ed;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
 }
 
 .admin-header h1 {
-  font-size: 28px;
-  font-weight: 700;
-  color: #1a1a1a;
-  margin: 0 0 6px 0;
+  margin: 0 0 7px;
+  color: #10234b;
+  font-size: clamp(26px, 3vw, 34px);
 }
 
-.admin-header p {
-  font-size: 14px;
-  color: #6c757d;
+.admin-header p,
+.admin-form-heading p,
+.admin-table-heading p {
   margin: 0;
+  color: #647493;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
-/* ==========================================================================
-   KPI Dashboard Metrics Grid
-   ========================================================================== */
+.admin-primary-button,
+.admin-secondary-button,
+.admin-edit-button,
+.admin-delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.admin-primary-button {
+  color: white;
+  background: #2164ed;
+}
+
+.admin-primary-button:hover {
+  background: #154fc9;
+}
+
+.admin-secondary-button,
+.admin-edit-button {
+  color: #34425e;
+  background: white;
+  border-color: #dce3f0;
+}
+
+.admin-secondary-button:hover,
+.admin-edit-button:hover {
+  color: #2164ed;
+  border-color: #2164ed;
+}
+
+.admin-delete-button {
+  color: #b42318;
+  background: #fff;
+  border-color: #f3c7c4;
+}
+
+.admin-delete-button:hover {
+  background: #fff2f1;
+  border-color: #d92d20;
+}
+
+.admin-primary-button:focus-visible,
+.admin-secondary-button:focus-visible,
+.admin-edit-button:focus-visible,
+.admin-delete-button:focus-visible,
+.admin-carpark-form input:focus-visible {
+  outline: 3px solid rgba(33, 100, 237, 0.25);
+  outline-offset: 2px;
+}
 
 .admin-metrics-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 24px;
-  margin-bottom: 36px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.metric-card,
+.admin-form-section,
+.admin-table-section {
+  background: white;
+  border: 1px solid #edf0f7;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(25, 45, 85, 0.05);
 }
 
 .metric-card {
-  background-color: #ffffff;
-  padding: 24px;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.metric-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  padding: 22px 24px;
 }
 
 .metric-card h3 {
-  font-size: 13px;
-  font-weight: 600;
+  margin: 0 0 9px;
+  color: #647493;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: #8c96a0;
-  margin: 0 0 8px 0;
 }
 
 .metric-card .metric-value {
-  font-size: 32px;
-  font-weight: 700;
   margin: 0;
+  font-size: 30px;
+  font-weight: 800;
 }
 
-/* Dynamic semantic accent colors for KPI values */
-.metric-card .metric-value.blue {
-  color: #007bff;
+.metric-value.blue {
+  color: #2164ed;
 }
 
-.metric-card .metric-value.green {
-  color: #28a745;
+.metric-value.green {
+  color: #16834a;
 }
 
-/* ==========================================================================
-   Admin Management Data Table Container
-   ========================================================================== */
-
+.admin-form-section,
 .admin-table-section {
-  background-color: #ffffff;
-  padding: 32px;
-  border-radius: 12px;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
-  margin-bottom: 40px;
+  margin-bottom: 24px;
+  padding: 24px;
 }
 
-.admin-table-section h2 {
+.admin-form-heading {
+  margin-bottom: 22px;
+}
+
+.admin-form-heading h2,
+.admin-table-heading h2 {
+  margin: 0 0 5px;
+  color: #10234b;
   font-size: 20px;
-  font-weight: 600;
-  color: #212529;
-  margin: 0 0 24px 0;
 }
 
-/* Core Table Element Markup Wrapper styling */
+.admin-carpark-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.admin-carpark-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #34425e;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-carpark-form input {
+  width: 100%;
+  min-height: 42px;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  color: #142448;
+  background: white;
+  border: 1px solid #dce3f0;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 14px;
+}
+
+.admin-carpark-form input:focus {
+  border-color: #2164ed;
+  outline: none;
+}
+
+.admin-form-wide {
+  grid-column: 1 / -1;
+}
+
+.admin-form-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #b42318;
+  font-size: 14px;
+}
+
+.admin-form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.admin-table-heading {
+  margin-bottom: 18px;
+}
+
+.admin-table-scroll {
+  overflow-x: auto;
+}
+
 .admin-data-table {
   width: 100%;
+  min-width: 720px;
   border-collapse: collapse;
   text-align: left;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .admin-data-table th {
-  font-size: 13px;
-  font-weight: 600;
+  padding: 13px 14px;
+  color: #647493;
+  background: #f7f9ff;
+  border-bottom: 1px solid #e5eaf2;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: #495057;
-  background-color: #f8f9fa;
-  padding: 16px;
-  border-bottom: 2px solid #dee2e6;
 }
 
 .admin-data-table td {
-  padding: 18px 16px;
-  color: #495057;
-  border-bottom: 1px solid #f1f3f5;
+  padding: 15px 14px;
+  color: #34425e;
+  border-bottom: 1px solid #edf0f7;
   vertical-align: middle;
 }
 
-/* Zebra highlighting effect on hover rows */
-.admin-data-table tbody tr {
-  transition: background-color 0.15s ease;
+.admin-data-table tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .admin-data-table tbody tr:hover {
-  background-color: #fdfdfe;
+  background: #fbfcff;
+}
+
+.admin-carpark-name,
+.admin-carpark-location {
+  display: block;
 }
 
 .admin-carpark-name {
-  font-weight: 600;
-  color: #1a1a1a;
+  margin-bottom: 4px;
+  color: #10234b;
+  font-weight: 700;
 }
 
-/* ==========================================================================
-   Action Control UI Buttons
-   ========================================================================== */
-
-.admin-edit-button {
-  background-color: #f1f3f5;
-  color: #343a40;
-  font-size: 13px;
-  font-weight: 500;
-  padding: 8px 14px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: all 0.2s ease;
+.admin-carpark-location {
+  max-width: 300px;
+  color: #647493;
+  font-size: 12px;
+  line-height: 1.4;
 }
 
-.admin-edit-button:hover {
-  background-color: #e9ecef;
-  color: #007bff;
+.admin-row-actions {
+  display: flex;
+  gap: 8px;
 }
 
-.admin-edit-button:active {
-  transform: scale(0.98);
+.admin-row-actions .admin-edit-button,
+.admin-row-actions .admin-delete-button {
+  min-height: 34px;
+  padding: 6px 11px;
+  font-size: 12px;
+}
+
+.admin-empty-state {
+  padding: 40px 20px;
+  text-align: center;
+  border: 1px dashed #dce3f0;
+  border-radius: 10px;
+}
+
+.admin-empty-state h3 {
+  margin: 0 0 6px;
+  color: #10234b;
+}
+
+.admin-empty-state p {
+  margin: 0 0 18px;
+  color: #647493;
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .admin-main {
+    padding: 28px 16px 75px;
+  }
+
+  .admin-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-form-section,
+  .admin-table-section {
+    padding: 18px;
+  }
+
+  .admin-carpark-form {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-form-wide,
+  .admin-form-error {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .admin-form-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
