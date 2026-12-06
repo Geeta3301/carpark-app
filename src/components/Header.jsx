@@ -22,7 +22,6 @@ function Header() {
         <NavLink to="/" end>Home</NavLink>
         <NavLink to="/explore">Explore</NavLink>
         <NavLink to="/bookings">My Bookings</NavLink>
-        <NavLink to="/about">About</NavLink>
         <NavLink to="/contact">Contact</NavLink>
       </div>
 
